@@ -1,0 +1,123 @@
+<footer class="bg-game-darker border-t border-gray-800 mt-20">
+    <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- About -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="bg-gradient-to-br from-game-primary to-game-accent p-2 rounded-lg">
+                        <i class="fas fa-gamepad text-xl text-white"></i>
+                    </div>
+                    <span class="font-gaming text-xl bg-gradient-to-r from-game-primary to-game-accent bg-clip-text text-transparent">
+                        GameVault
+                    </span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Tu tienda de confianza para videojuegos digitales. Compra, descarga y juega al instante con los mejores precios del mercado.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 bg-game-card hover:bg-game-primary rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-game-card hover:bg-game-primary rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-game-card hover:bg-game-primary rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-game-card hover:bg-game-primary rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">Enlaces Rápidos</h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{% url 'juegos:catalogo' %}" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Catálogo
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Ofertas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Próximos Lanzamientos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Top Ventas
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Support -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">Soporte</h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Centro de Ayuda
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Preguntas Frecuentes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Contacto
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Términos y Condiciones
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-game-primary transition-colors text-sm">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Política de Privacidad
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">Newsletter</h3>
+                <p class="text-gray-400 text-sm mb-4">
+                    Suscríbete para recibir ofertas exclusivas y noticias de nuevos lanzamientos.
+                </p>
+                <form class="space-y-2">
+                    <input 
+                        type="email" 
+                        placeholder="tu@email.com" 
+                        class="w-full bg-game-card border border-gray-700 rounded-lg px-4 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-game-primary focus:ring-2 focus:ring-game-primary/50 outline-none"
+                    >
+                    <button type="submit" class="w-full btn-primary text-sm">
+                        <i class="fas fa-paper-plane mr-2"></i>Suscribirse
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-400 text-sm">
+                © 2025 GameVault. Todos los derechos reservados.
+            </p>
+            <div class="flex items-center gap-4">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Stripe_Logo%2C_revised_2016.svg/512px-Stripe_Logo%2C_revised_2016.svg.png" alt="Stripe" class="h-6 opacity-50">
+                <span class="text-gray-500 text-xs">Pagos seguros con Stripe</span>
+            </div>
+        </div>
+    </div>
+</footer>

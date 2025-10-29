@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis Pedidos - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <h1 class="font-gaming text-3xl mb-8">
+        <i class="fas fa-receipt text-game-primary mr-3"></i>Historial de Pedidos
+    </h1>
+    
+    {% if pedidos %}
+        <div class="space-y-6">
+            {% for pedido in pedidos %}
+                <div class="card-game p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold">Pedido #{{ pedido.id }}</h3>
+                            <p class="text-sm text-gray-400">{{ pedido.creado|date:"d/m/Y H:i" }}</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-sm font-semibold
+                            {% if pedido.estado == 'pagado' %}bg-green-500/20 text-green-400
+                            {% elif pedido.estado == 'pendiente' %}bg-yellow-500/20 text-yellow-400
+                            {% else %}bg-red-500/20 text-red-400{% endif %}">
+                            {{ pedido.get_estado_display }}
+                        </span>
+                    </div>
+                    
+                    <div class="border-t border-gray-700 pt-4">
+                        <h4 class="font-semibold mb-2">Juegos:</h4>
+                        <ul class="space-y-2">
+                            {% for item in pedido.items.all %}
+                                <li class="flex justify-between text-sm">
+                                    <span>{{ item.juego.nombre }}</span>
+                                    <span class="text-green-500">${{ item.precio }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="border-t border-gray-700 mt-4 pt-4 flex justify-between items-center">
+                        <span class="font-bold text-lg">Total: ${{ pedido.total }}</span>
+                        {% if pedido.estado == 'pagado' %}
+                            <a href="#" class="btn-primary text-sm">Ver códigos</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-20">
+            <i class="fas fa-receipt text-6xl text-gray-600 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">No tienes pedidos aún</h3>
+            <p class="text-gray-400 mb-6">Explora nuestro catálogo y realiza tu primera compra</p>
+            <a href="{% url 'juegos:catalogo' %}" class="btn-primary">
+                Explorar Catálogo
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

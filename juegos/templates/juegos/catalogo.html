@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load filter_slug %}
+
+{% block title %}Catálogo de Juegos - GameVault{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-4xl font-gaming mb-2">
+            <i class="fas fa-th text-game-primary mr-3"></i>Catálogo de Juegos
+        </h1>
+        <p class="text-gray-400">
+            {% if query %}
+                Resultados para "<span class="text-white font-semibold">{{ query }}</span>" - 
+            {% endif %}
+            {{ total_juegos }} juego{{ total_juegos|pluralize }}
+        </p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <!-- Sidebar Filters -->
+        <aside class="lg:col-span-1">
+            <div class="card-game p-6 sticky top-24" x-data="{ 
+                filtersOpen: window.innerWidth >= 1024,
+                showMoreGenres: false,
+                showMorePlatforms: false 
+            }">
+                
+                <!-- Mobile Toggle -->
+                <button @click="filtersOpen = !filtersOpen" class="lg:hidden w-full flex items-center justify-between mb-4 text-left">
+                    <span class="font-semibold text-lg">
+                        <i class="fas fa-filter mr-2"></i>Filtros
+                    </span>
+                    <i class="fas" :class="filtersOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </button>
+                
+                <div x-show="filtersOpen" 
+                     x-transition
+                     class="space-y-6">
+                    
+                    <!-- Géneros -->
+                    <div>
+                        <h3 class="font-semibold mb-3 flex items-center">
+                            <i class="fas fa-tags text-game-primary mr-2"></i>Géneros
+                        </h3>
+                        <div class="space-y-2">
+                            {% for genero in generos|slice:":6" %}
+                                <a href="?genero={{ genero.slug }}{% if query %}&q={{ query }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="block px-3 py-2 rounded-lg transition-colors {% if genero_slug == genero.slug %}bg-game-primary text-white{% else %}bg-game-dark hover:bg-game-primary/20{% endif %}">
+                                    {{ genero.nombre }}
+                                </a>
+                            {% endfor %}
+                            
+                            <!-- Show More Genres -->
+                            <template x-if="!showMoreGenres && {{ generos.count }} > 6">
+                                <button @click="showMoreGenres = true" class="text-game-primary text-sm hover:underline mt-2">
+                                    <i class="fas fa-plus-circle mr-1"></i>Ver más géneros
+                                </button>
+                            </template>
+                            
+                            <template x-if="showMoreGenres">
+                                <div class="space-y-2">
+                                    {% for genero in generos|slice:"6:" %}
+                                        <a href="?genero={{ genero.slug }}{% if query %}&q={{ query }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                           class="block px-3 py-2 rounded-lg transition-colors {% if genero_slug == genero.slug %}bg-game-primary text-white{% else %}bg-game-dark hover:bg-game-primary/20{% endif %}">
+                                            {{ genero.nombre }}
+                                        </a>
+                                    {% endfor %}
+                                    <button @click="showMoreGenres = false" class="text-game-primary text-sm hover:underline mt-2">
+                                        <i class="fas fa-minus-circle mr-1"></i>Ver menos
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <!-- Plataformas -->
+                    <div class="border-t border-gray-700 pt-6">
+                        <h3 class="font-semibold mb-3 flex items-center">
+                            <i class="fas fa-desktop text-game-primary mr-2"></i>Plataformas
+                        </h3>
+                        <div class="space-y-2">
+                            {% for plataforma in plataformas|slice:":5" %}
+                                <a href="?plataforma={{ plataforma.slug }}{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="block px-3 py-2 rounded-lg transition-colors {% if plataforma_slug == plataforma.slug %}bg-game-primary text-white{% else %}bg-game-dark hover:bg-game-primary/20{% endif %}">
+                                    <i class="{{ plataforma.icono }} mr-2"></i>{{ plataforma.nombre }}
+                                </a>
+                            {% endfor %}
+                            
+                            <template x-if="!showMorePlatforms && {{ plataformas.count }} > 5">
+                                <button @click="showMorePlatforms = true" class="text-game-primary text-sm hover:underline mt-2">
+                                    <i class="fas fa-plus-circle mr-1"></i>Ver más plataformas
+                                </button>
+                            </template>
+                            
+                            <template x-if="showMorePlatforms">
+                                <div class="space-y-2">
+                                    {% for plataforma in plataformas|slice:"5:" %}
+                                        <a href="?plataforma={{ plataforma.slug }}{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                           class="block px-3 py-2 rounded-lg transition-colors {% if plataforma_slug == plataforma.slug %}bg-game-primary text-white{% else %}bg-game-dark hover:bg-game-primary/20{% endif %}">
+                                            <i class="{{ plataforma.icono }} mr-2"></i>{{ plataforma.nombre }}
+                                        </a>
+                                    {% endfor %}
+                                    <button @click="showMorePlatforms = false" class="text-game-primary text-sm hover:underline mt-2">
+                                        <i class="fas fa-minus-circle mr-1"></i>Ver menos
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <!-- Precio Máximo -->
+                    <div class="border-t border-gray-700 pt-6">
+                        <h3 class="font-semibold mb-3 flex items-center">
+                            <i class="fas fa-dollar-sign text-game-primary mr-2"></i>Precio Máximo
+                        </h3>
+                        <form method="get">
+                            <input type="hidden" name="q" value="{{ query }}">
+                            <input type="hidden" name="genero" value="{{ genero_slug }}">
+                            <input type="hidden" name="plataforma" value="{{ plataforma_slug }}">
+                            <input type="hidden" name="orden" value="{{ orden }}">
+                            
+                            <div class="flex gap-2">
+                                <input 
+                                    type="number" 
+                                    name="precio_max" 
+                                    value="{{ precio_max }}" 
+                                    placeholder="Ej: 50" 
+                                    step="0.01"
+                                    class="input-field flex-1 text-sm"
+                                >
+                                <button type="submit" class="btn-primary px-4 py-2 text-sm">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Limpiar Filtros -->
+                    {% if query or genero_slug or plataforma_slug or precio_max %}
+                        <div class="border-t border-gray-700 pt-6">
+                            <a href="{% url 'juegos:catalogo' %}" class="block text-center bg-red-500/20 hover:bg-red-500/30 text-red-400 font-semibold py-2 rounded-lg transition-colors">
+                                <i class="fas fa-times-circle mr-2"></i>Limpiar Filtros
+                            </a>
+                        </div>
+                    {% endif %}
+                    
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+            
+            <!-- Sort & View Options -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                
+                <!-- Ordenamiento -->
+                <form method="get" class="w-full sm:w-auto">
+                    <input type="hidden" name="q" value="{{ query }}">
+                    <input type="hidden" name="genero" value="{{ genero_slug }}">
+                    <input type="hidden" name="plataforma" value="{{ plataforma_slug }}">
+                    <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                    
+                    <select name="orden" onchange="this.form.submit()" class="input-field text-sm w-full sm:w-auto">
+                        <option value="-fecha_lanzamiento" {% if orden == '-fecha_lanzamiento' %}selected{% endif %}>Más Recientes</option>
+                        <option value="nombre" {% if orden == 'nombre' %}selected{% endif %}>Nombre (A-Z)</option>
+                        <option value="precio_asc" {% if orden == 'precio_asc' %}selected{% endif %}>Precio (Menor a Mayor)</option>
+                        <option value="precio_desc" {% if orden == 'precio_desc' %}selected{% endif %}>Precio (Mayor a Menor)</option>
+                        <option value="rating" {% if orden == 'rating' %}selected{% endif %}>Mejor Valorados</option>
+                    </select>
+                </form>
+                
+                <!-- Active Filters Tags -->
+                {% if genero_slug or plataforma_slug or precio_max %}
+                    <div class="flex flex-wrap gap-2">
+                        {% if genero_slug %}
+                            <a href="?{% if query %}q={{ query }}&{% endif %}{% if plataforma_slug %}plataforma={{ plataforma_slug }}&{% endif %}{% if precio_max %}precio_max={{ precio_max }}&{% endif %}orden={{ orden }}" 
+                               class="bg-game-primary/20 text-game-primary px-3 py-1 rounded-full text-sm flex items-center gap-2 hover:bg-game-primary/30">
+                                Género: {{ generos|filter_by_slug:genero_slug }}
+                                <i class="fas fa-times text-xs"></i>
+                            </a>
+                        {% endif %}
+                        {% if plataforma_slug %}
+                            <a href="?{% if query %}q={{ query }}&{% endif %}{% if genero_slug %}genero={{ genero_slug }}&{% endif %}{% if precio_max %}precio_max={{ precio_max }}&{% endif %}orden={{ orden }}" 
+                               class="bg-game-primary/20 text-game-primary px-3 py-1 rounded-full text-sm flex items-center gap-2 hover:bg-game-primary/30">
+                                Plataforma: {{ plataformas|filter_by_slug:plataforma_slug }}
+                                <i class="fas fa-times text-xs"></i>
+                            </a>
+                        {% endif %}
+                        {% if precio_max %}
+                            <a href="?{% if query %}q={{ query }}&{% endif %}{% if genero_slug %}genero={{ genero_slug }}&{% endif %}{% if plataforma_slug %}plataforma={{ plataforma_slug }}&{% endif %}orden={{ orden }}" 
+                               class="bg-game-primary/20 text-game-primary px-3 py-1 rounded-full text-sm flex items-center gap-2 hover:bg-game-primary/30">
+                                Precio: ${{ precio_max }}
+                                <i class="fas fa-times text-xs"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Games Grid -->
+            {% if page_obj.object_list %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {% for juego in page_obj %}
+                        {% include 'partials/juego_card.html' %}
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if page_obj.has_other_pages %}
+                    <div class="mt-12 flex justify-center">
+                        <nav class="flex items-center gap-2">
+                            
+                            {% if page_obj.has_previous %}
+                                <a href="?page=1{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="px-4 py-2 bg-game-card rounded-lg hover:bg-game-primary transition-colors">
+                                    <i class="fas fa-angle-double-left"></i>
+                                </a>
+                                <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="px-4 py-2 bg-game-card rounded-lg hover:bg-game-primary transition-colors">
+                                    <i class="fas fa-angle-left"></i>
+                                </a>
+                            {% endif %}
+                            
+                            <span class="px-4 py-2 bg-game-primary rounded-lg font-semibold">
+                                {{ page_obj.number }}
+                            </span>
+                            <span class="text-gray-400">de</span>
+                            <span class="px-4 py-2 bg-game-card rounded-lg">
+                                {{ page_obj.paginator.num_pages }}
+                            </span>
+                            
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="px-4 py-2 bg-game-card rounded-lg hover:bg-game-primary transition-colors">
+                                    <i class="fas fa-angle-right"></i>
+                                </a>
+                                <a href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query }}{% endif %}{% if genero_slug %}&genero={{ genero_slug }}{% endif %}{% if plataforma_slug %}&plataforma={{ plataforma_slug }}{% endif %}{% if precio_max %}&precio_max={{ precio_max }}{% endif %}{% if orden %}&orden={{ orden }}{% endif %}" 
+                                   class="px-4 py-2 bg-game-card rounded-lg hover:bg-game-primary transition-colors">
+                                    <i class="fas fa-angle-double-right"></i>
+                                </a>
+                            {% endif %}
+                            
+                        </nav>
+                    </div>
+                {% endif %}
+                
+            {% else %}
+                <!-- No Results -->
+                <div class="text-center py-20">
+                    <i class="fas fa-search text-6xl text-gray-600 mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">No se encontraron juegos</h3>
+                    <p class="text-gray-400 mb-6">
+                        {% if query %}
+                            No hay resultados para "{{ query }}"
+                        {% else %}
+                            Intenta ajustar tus filtros
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'juegos:catalogo' %}" class="btn-primary inline-block">
+                        <i class="fas fa-redo mr-2"></i>Ver todos los juegos
+                    </a>
+                </div>
+            {% endif %}
+            
+        </div>
+    </div>
+    
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Biblioteca - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <h1 class="font-gaming text-3xl mb-8">Mis Juegos Comprados</h1>
+    {% if biblioteca %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for item in biblioteca %}
+                <div class="card-game p-4">
+                    <div class="aspect-[3/4] mb-2 overflow-hidden">
+                        <img src="{{ item.juego.cover.url }}" alt="{{ item.juego.nombre }}" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">{{ item.juego.nombre }}</h3>
+                    {% if item.codigo_activacion %}
+                        <div class="mb-2">
+                            <span class="text-game-primary text-xs">Código activación:</span>
+                            <span class="bg-game-dark px-2 py-1 rounded">{{ item.codigo_activacion.codigo }}</span>
+                        </div>
+                    {% endif %}
+                    <a href="{% url 'juegos:detalle' item.juego.slug %}" class="btn-primary w-full text-center mt-3">
+                        Ver juego
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card-game p-8 text-center">
+            <i class="fas fa-gamepad text-4xl text-gray-600 mb-3"></i>
+            <p class="text-gray-400">Aún no has comprado juegos.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

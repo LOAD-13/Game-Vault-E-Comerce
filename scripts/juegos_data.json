@@ -1,0 +1,1010 @@
+[
+  {
+    "nombre": "The Witcher 3: Wild Hunt – Blood and Wine",
+    "slug": "the-witcher-3-wild-hunt-blood-and-wine",
+    "cover": "the-witcher-3-wild-hunt-blood-and-wine.jpg",
+    "descripcion": "Descripción de The Witcher 3: Wild Hunt – Blood and Wine",
+    "descripcion_corta": "Descripción breve de The Witcher 3: Wild Hunt – Blood and Wine",
+    "rating": 4.81,
+    "metacritic": 92,
+    "released": "2016-05-30",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "The Witcher 3 Wild Hunt - Complete Edition",
+    "slug": "the-witcher-3-game-of-the-year",
+    "cover": "the-witcher-3-game-of-the-year.jpg",
+    "descripcion": "Descripción de The Witcher 3 Wild Hunt - Complete Edition",
+    "descripcion_corta": "Descripción breve de The Witcher 3 Wild Hunt - Complete Edition",
+    "rating": 4.8,
+    "metacritic": 92,
+    "released": "2016-08-30",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Persona 5 Royal",
+    "slug": "persona-5-royal",
+    "cover": "persona-5-royal.jpg",
+    "descripcion": "Descripción de Persona 5 Royal",
+    "descripcion_corta": "Descripción breve de Persona 5 Royal",
+    "rating": 4.76,
+    "metacritic": 94,
+    "released": "2020-03-31",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "The Witcher 3: Wild Hunt – Hearts of Stone",
+    "slug": "the-witcher-3-wild-hunt-hearts-of-stone",
+    "cover": "the-witcher-3-wild-hunt-hearts-of-stone.jpg",
+    "descripcion": "Descripción de The Witcher 3: Wild Hunt – Hearts of Stone",
+    "descripcion_corta": "Descripción breve de The Witcher 3: Wild Hunt – Hearts of Stone",
+    "rating": 4.75,
+    "metacritic": 90,
+    "released": "2015-10-13",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Starlancer",
+    "slug": "starlancer",
+    "cover": "starlancer.jpg",
+    "descripcion": "Descripción de Starlancer",
+    "descripcion_corta": "Descripción breve de Starlancer",
+    "rating": 4.71,
+    "metacritic": 78,
+    "released": "2000-03-31",
+    "genres": [
+      "Simulation"
+    ],
+    "platforms": [
+      "PC",
+      "Dreamcast"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "The Last Of Us Remastered",
+    "slug": "the-last-of-us-remastered",
+    "cover": "the-last-of-us-remastered.jpg",
+    "descripcion": "Descripción de The Last Of Us Remastered",
+    "descripcion_corta": "Descripción breve de The Last Of Us Remastered",
+    "rating": 4.69,
+    "metacritic": 95,
+    "released": "2014-07-29",
+    "genres": [
+      "Adventure",
+      "Action"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Disco Elysium: Final Cut",
+    "slug": "disco-elysium-final-cut",
+    "cover": "disco-elysium-final-cut.jpg",
+    "descripcion": "Descripción de Disco Elysium: Final Cut",
+    "descripcion_corta": "Descripción breve de Disco Elysium: Final Cut",
+    "rating": 4.66,
+    "metacritic": 90,
+    "released": "2021-03-30",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch",
+      "iOS",
+      "macOS"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "The Witcher 3: Wild Hunt",
+    "slug": "the-witcher-3-wild-hunt",
+    "cover": "the-witcher-3-wild-hunt.jpg",
+    "descripcion": "Descripción de The Witcher 3: Wild Hunt",
+    "descripcion_corta": "Descripción breve de The Witcher 3: Wild Hunt",
+    "rating": 4.64,
+    "metacritic": 92,
+    "released": "2015-05-18",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch",
+      "macOS"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Mario & Luigi: Bowser's Inside Story + Bowser Jr's Journey",
+    "slug": "mario-luigi-bowsers-inside-story-bowser-jrs-journe",
+    "cover": "mario-luigi-bowsers-inside-story-bowser-jrs-journe.jpg",
+    "descripcion": "Descripción de Mario & Luigi: Bowser's Inside Story + Bowser Jr's Journey",
+    "descripcion_corta": "Descripción breve de Mario & Luigi: Bowser's Inside Story + Bowser Jr's Journey",
+    "rating": 4.62,
+    "metacritic": 84,
+    "released": "2018-12-27",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "Nintendo 3DS"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Splatoon 2: Octo Expansion",
+    "slug": "splatoon-2-octo-expansion",
+    "cover": "splatoon-2-octo-expansion.jpg",
+    "descripcion": "Descripción de Splatoon 2: Octo Expansion",
+    "descripcion_corta": "Descripción breve de Splatoon 2: Octo Expansion",
+    "rating": 4.62,
+    "metacritic": 82,
+    "released": "2018-06-12",
+    "genres": [
+      "Shooter",
+      "Action"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Midnight Club 3: DUB Edition Remix",
+    "slug": "midnight-club-3-dub-edition-remix",
+    "cover": "midnight-club-3-dub-edition-remix.jpg",
+    "descripcion": "Descripción de Midnight Club 3: DUB Edition Remix",
+    "descripcion_corta": "Descripción breve de Midnight Club 3: DUB Edition Remix",
+    "rating": 4.6,
+    "metacritic": 86,
+    "released": "2006-03-13",
+    "genres": [
+      "Racing",
+      "Arcade"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 3",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "Dark Souls III: The Ringed City",
+    "slug": "dark-souls-iii-the-ringed-city",
+    "cover": "dark-souls-iii-the-ringed-city.jpg",
+    "descripcion": "Descripción de Dark Souls III: The Ringed City",
+    "descripcion_corta": "Descripción breve de Dark Souls III: The Ringed City",
+    "rating": 4.6,
+    "metacritic": 83,
+    "released": "2017-03-28",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Grand Theft Auto IV: Complete Edition",
+    "slug": "grand-theft-auto-iv-complete-edition",
+    "cover": "grand-theft-auto-iv-complete-edition.jpg",
+    "descripcion": "Descripción de Grand Theft Auto IV: Complete Edition",
+    "descripcion_corta": "Descripción breve de Grand Theft Auto IV: Complete Edition",
+    "rating": 4.59,
+    "metacritic": 95,
+    "released": "2010-10-27",
+    "genres": [
+      "Adventure",
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Adults Only"
+  },
+  {
+    "nombre": "StarСraft II: Legacy of the Void",
+    "slug": "starraft-ii-legacy-of-the-void",
+    "cover": "starraft-ii-legacy-of-the-void.jpg",
+    "descripcion": "Descripción de StarСraft II: Legacy of the Void",
+    "descripcion_corta": "Descripción breve de StarСraft II: Legacy of the Void",
+    "rating": 4.59,
+    "metacritic": 88,
+    "released": "2015-11-10",
+    "genres": [
+      "Strategy"
+    ],
+    "platforms": [
+      "PC",
+      "macOS"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "The Elder Scrolls V: Skyrim Legendary Edition",
+    "slug": "the-elder-scrolls-v-skyrim-legendary-edition",
+    "cover": "the-elder-scrolls-v-skyrim-legendary-edition.jpg",
+    "descripcion": "Descripción de The Elder Scrolls V: Skyrim Legendary Edition",
+    "descripcion_corta": "Descripción breve de The Elder Scrolls V: Skyrim Legendary Edition",
+    "rating": 4.59,
+    "metacritic": 94,
+    "released": "2013-06-04",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Red Dead Redemption 2",
+    "slug": "red-dead-redemption-2",
+    "cover": "red-dead-redemption-2.jpg",
+    "descripcion": "Descripción de Red Dead Redemption 2",
+    "descripcion_corta": "Descripción breve de Red Dead Redemption 2",
+    "rating": 4.59,
+    "metacritic": 96,
+    "released": "2018-10-26",
+    "genres": [
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Portal 2",
+    "slug": "portal-2",
+    "cover": "portal-2.jpg",
+    "descripcion": "Descripción de Portal 2",
+    "descripcion_corta": "Descripción breve de Portal 2",
+    "rating": 4.58,
+    "metacritic": 95,
+    "released": "2011-04-18",
+    "genres": [
+      "Shooter",
+      "Puzzle"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "macOS",
+      "Linux",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "StarCraft II: Wings of Liberty",
+    "slug": "starcraft-ii-wings-of-liberty",
+    "cover": "starcraft-ii-wings-of-liberty.jpg",
+    "descripcion": "Descripción de StarCraft II: Wings of Liberty",
+    "descripcion_corta": "Descripción breve de StarCraft II: Wings of Liberty",
+    "rating": 4.57,
+    "metacritic": 93,
+    "released": "2010-07-27",
+    "genres": [
+      "Strategy"
+    ],
+    "platforms": [
+      "PC",
+      "macOS"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "The Legend of Zelda: The Wind Waker HD",
+    "slug": "the-legend-of-zelda-the-wind-waker-hd",
+    "cover": "the-legend-of-zelda-the-wind-waker-hd.jpg",
+    "descripcion": "Descripción de The Legend of Zelda: The Wind Waker HD",
+    "descripcion_corta": "Descripción breve de The Legend of Zelda: The Wind Waker HD",
+    "rating": 4.57,
+    "metacritic": 90,
+    "released": "2013-08-08",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "Wii U"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Mass Effect: Legendary Edition",
+    "slug": "mass-effect-legendary-edition",
+    "cover": "mass-effect-legendary-edition.jpg",
+    "descripcion": "Descripción de Mass Effect: Legendary Edition",
+    "descripcion_corta": "Descripción breve de Mass Effect: Legendary Edition",
+    "rating": 4.57,
+    "metacritic": 88,
+    "released": "2021-05-14",
+    "genres": [
+      "Shooter",
+      "Adventure",
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Warcraft 3: The Frozen Throne",
+    "slug": "warcraft-3-the-frozen-throne",
+    "cover": "warcraft-3-the-frozen-throne.jpg",
+    "descripcion": "Descripción de Warcraft 3: The Frozen Throne",
+    "descripcion_corta": "Descripción breve de Warcraft 3: The Frozen Throne",
+    "rating": 4.56,
+    "metacritic": 88,
+    "released": "2003-06-30",
+    "genres": [
+      "Strategy"
+    ],
+    "platforms": [
+      "PC",
+      "macOS"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "The Legend of Zelda: Ocarina of Time 3D",
+    "slug": "the-legend-of-zelda-ocarina-of-time-3d",
+    "cover": "the-legend-of-zelda-ocarina-of-time-3d.jpg",
+    "descripcion": "Descripción de The Legend of Zelda: Ocarina of Time 3D",
+    "descripcion_corta": "Descripción breve de The Legend of Zelda: Ocarina of Time 3D",
+    "rating": 4.55,
+    "metacritic": 94,
+    "released": "2011-06-19",
+    "genres": [
+      "Adventure",
+      "RPG",
+      "Puzzle"
+    ],
+    "platforms": [
+      "Nintendo 3DS"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "Mega Man Maverick Hunter X",
+    "slug": "mega-man-maverick-hunter-x",
+    "cover": "mega-man-maverick-hunter-x.jpg",
+    "descripcion": "Descripción de Mega Man Maverick Hunter X",
+    "descripcion_corta": "Descripción breve de Mega Man Maverick Hunter X",
+    "rating": 4.55,
+    "metacritic": 79,
+    "released": "2006-02-02",
+    "genres": [
+      "Platformer",
+      "Action"
+    ],
+    "platforms": [
+      "PSP"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "God of War (2018)",
+    "slug": "god-of-war-2",
+    "cover": "god-of-war-2.jpg",
+    "descripcion": "Descripción de God of War (2018)",
+    "descripcion_corta": "Descripción breve de God of War (2018)",
+    "rating": 4.55,
+    "metacritic": 94,
+    "released": "2018-04-20",
+    "genres": [
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "The Orange Box",
+    "slug": "the-orange-box",
+    "cover": "the-orange-box.jpg",
+    "descripcion": "Descripción de The Orange Box",
+    "descripcion_corta": "Descripción breve de The Orange Box",
+    "rating": 4.54,
+    "metacritic": 94,
+    "released": "2008-01-01",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "PC",
+      "macOS",
+      "Linux",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "The Last Of Us",
+    "slug": "the-last-of-us",
+    "cover": "the-last-of-us.jpg",
+    "descripcion": "Descripción de The Last Of Us",
+    "descripcion_corta": "Descripción breve de The Last Of Us",
+    "rating": 4.54,
+    "metacritic": 95,
+    "released": "2013-06-14",
+    "genres": [
+      "Adventure",
+      "Action"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Phoenix Wright: Ace Attorney Trilogy",
+    "slug": "ace-attorney-phoenix-wright-trilogy-hd",
+    "cover": "ace-attorney-phoenix-wright-trilogy-hd.jpg",
+    "descripcion": "Descripción de Phoenix Wright: Ace Attorney Trilogy",
+    "descripcion_corta": "Descripción breve de Phoenix Wright: Ace Attorney Trilogy",
+    "rating": 4.53,
+    "metacritic": 80,
+    "released": "2013-05-30",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "iOS",
+      "Nintendo 3DS"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "Ace Combat 5: The Unsung War",
+    "slug": "ace-combat-5-the-unsung-war",
+    "cover": "ace-combat-5-the-unsung-war.jpg",
+    "descripcion": "Descripción de Ace Combat 5: The Unsung War",
+    "descripcion_corta": "Descripción breve de Ace Combat 5: The Unsung War",
+    "rating": 4.53,
+    "metacritic": 84,
+    "released": "2004-10-21",
+    "genres": [
+      "Simulation"
+    ],
+    "platforms": [
+      "PlayStation 5",
+      "PlayStation 4",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "The Elder Scrolls 4: Shivering Isles",
+    "slug": "the-elder-scrolls-4-shivering-isles",
+    "cover": "the-elder-scrolls-4-shivering-isles.jpg",
+    "descripcion": "Descripción de The Elder Scrolls 4: Shivering Isles",
+    "descripcion_corta": "Descripción breve de The Elder Scrolls 4: Shivering Isles",
+    "rating": 4.53,
+    "metacritic": 86,
+    "released": "2007-03-27",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Kingdom Hearts II Final Mix",
+    "slug": "kingdom-hearts-ii-final-mix",
+    "cover": "kingdom-hearts-ii-final-mix.jpg",
+    "descripcion": "Descripción de Kingdom Hearts II Final Mix",
+    "descripcion_corta": "Descripción breve de Kingdom Hearts II Final Mix",
+    "rating": 4.53,
+    "metacritic": 87,
+    "released": "2007-03-29",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "PlayStation 3",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Divinity: Original Sin 2 - Definitive Edition",
+    "slug": "divinity-original-sin-ii-definitive-edition",
+    "cover": "divinity-original-sin-ii-definitive-edition.jpg",
+    "descripcion": "Descripción de Divinity: Original Sin 2 - Definitive Edition",
+    "descripcion_corta": "Descripción breve de Divinity: Original Sin 2 - Definitive Edition",
+    "rating": 4.52,
+    "metacritic": 94,
+    "released": "2018-08-31",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "iOS",
+      "macOS"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Cuphead: The Delicious Last Course",
+    "slug": "cuphead-the-delicious-last-course",
+    "cover": "cuphead-the-delicious-last-course.jpg",
+    "descripcion": "Descripción de Cuphead: The Delicious Last Course",
+    "descripcion_corta": "Descripción breve de Cuphead: The Delicious Last Course",
+    "rating": 4.51,
+    "metacritic": 89,
+    "released": "2022-06-30",
+    "genres": [
+      "Platformer"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Persona 3 Portable",
+    "slug": "persona-3-portable",
+    "cover": "persona-3-portable.jpg",
+    "descripcion": "Descripción de Persona 3 Portable",
+    "descripcion_corta": "Descripción breve de Persona 3 Portable",
+    "rating": 4.5,
+    "metacritic": 84,
+    "released": "2009-11-01",
+    "genres": [
+      "Strategy",
+      "Adventure",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch",
+      "PSP"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Resident Evil 2",
+    "slug": "resident-evil-2-2019",
+    "cover": "resident-evil-2-2019.jpg",
+    "descripcion": "Descripción de Resident Evil 2",
+    "descripcion_corta": "Descripción breve de Resident Evil 2",
+    "rating": 4.5,
+    "metacritic": 91,
+    "released": "2019-01-25",
+    "genres": [
+      "Shooter",
+      "Adventure",
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "macOS"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Baten Kaitos: Eternal Wings and the Lost Ocean",
+    "slug": "baten-kaitos-eternal-wings-and-the-lost-ocean",
+    "cover": "baten-kaitos-eternal-wings-and-the-lost-ocean.jpg",
+    "descripcion": "Descripción de Baten Kaitos: Eternal Wings and the Lost Ocean",
+    "descripcion_corta": "Descripción breve de Baten Kaitos: Eternal Wings and the Lost Ocean",
+    "rating": 4.5,
+    "metacritic": 80,
+    "released": "2003-12-05",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "GameCube"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "Zone of the Enders 2: The Second Runner",
+    "slug": "zone-of-the-enders-2-the-second-runner",
+    "cover": "zone-of-the-enders-2-the-second-runner.jpg",
+    "descripcion": "Descripción de Zone of the Enders 2: The Second Runner",
+    "descripcion_corta": "Descripción breve de Zone of the Enders 2: The Second Runner",
+    "rating": 4.5,
+    "metacritic": 82,
+    "released": "2003-02-13",
+    "genres": [
+      "Action",
+      "Simulation"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Odin Sphere",
+    "slug": "odin-sphere",
+    "cover": "odin-sphere.jpg",
+    "descripcion": "Descripción de Odin Sphere",
+    "descripcion_corta": "Descripción breve de Odin Sphere",
+    "rating": 4.5,
+    "metacritic": 83,
+    "released": "2007-05-17",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "Grand Theft Auto: San Andreas",
+    "slug": "grand-theft-auto-san-andreas",
+    "cover": "grand-theft-auto-san-andreas.jpg",
+    "descripcion": "Descripción de Grand Theft Auto: San Andreas",
+    "descripcion_corta": "Descripción breve de Grand Theft Auto: San Andreas",
+    "rating": 4.5,
+    "metacritic": 93,
+    "released": "2004-10-26",
+    "genres": [
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "iOS",
+      "Android",
+      "macOS",
+      "Xbox 360",
+      "Xbox",
+      "PlayStation 3",
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Mass Effect 2: Lair of the Shadow Broker",
+    "slug": "mass-effect-2-lair-of-the-shadow-brokee",
+    "cover": "mass-effect-2-lair-of-the-shadow-brokee.jpg",
+    "descripcion": "Descripción de Mass Effect 2: Lair of the Shadow Broker",
+    "descripcion_corta": "Descripción breve de Mass Effect 2: Lair of the Shadow Broker",
+    "rating": 4.49,
+    "metacritic": 86,
+    "released": "2010-09-07",
+    "genres": [
+      "Shooter",
+      "Adventure",
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Uncharted 4: A Thief’s End",
+    "slug": "uncharted-4-a-thiefs-end",
+    "cover": "uncharted-4-a-thiefs-end.jpg",
+    "descripcion": "Descripción de Uncharted 4: A Thief’s End",
+    "descripcion_corta": "Descripción breve de Uncharted 4: A Thief’s End",
+    "rating": 4.49,
+    "metacritic": 93,
+    "released": "2016-05-10",
+    "genres": [
+      "Shooter",
+      "Action"
+    ],
+    "platforms": [
+      "PlayStation 5",
+      "PlayStation 4"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "BioShock: The Collection",
+    "slug": "bioshock-the-collection",
+    "cover": "bioshock-the-collection.jpg",
+    "descripcion": "Descripción de BioShock: The Collection",
+    "descripcion_corta": "Descripción breve de BioShock: The Collection",
+    "rating": 4.49,
+    "metacritic": 83,
+    "released": "2016-09-13",
+    "genres": [
+      "Shooter",
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Portal",
+    "slug": "portal",
+    "cover": "portal.jpg",
+    "descripcion": "Descripción de Portal",
+    "descripcion_corta": "Descripción breve de Portal",
+    "rating": 4.49,
+    "metacritic": 90,
+    "released": "2007-10-09",
+    "genres": [
+      "Action",
+      "Puzzle"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "Android",
+      "macOS",
+      "Linux",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "esrb_rating": "Teen"
+  },
+  {
+    "nombre": "Gran Turismo 4",
+    "slug": "gran-turismo-4",
+    "cover": "gran-turismo-4.jpg",
+    "descripcion": "Descripción de Gran Turismo 4",
+    "descripcion_corta": "Descripción breve de Gran Turismo 4",
+    "rating": 4.48,
+    "metacritic": 89,
+    "released": "2004-12-28",
+    "genres": [
+      "Racing"
+    ],
+    "platforms": [
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Disciples II: Rise of the Elves",
+    "slug": "disciples-ii-rise-of-the-elves",
+    "cover": "disciples-ii-rise-of-the-elves.jpg",
+    "descripcion": "Descripción de Disciples II: Rise of the Elves",
+    "descripcion_corta": "Descripción breve de Disciples II: Rise of the Elves",
+    "rating": 4.48,
+    "metacritic": 80,
+    "released": "2006-07-06",
+    "genres": [
+      "Strategy"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Disciples II: Gallean's Return",
+    "slug": "disciples-ii-galleans-return",
+    "cover": "disciples-ii-galleans-return.jpg",
+    "descripcion": "Descripción de Disciples II: Gallean's Return",
+    "descripcion_corta": "Descripción breve de Disciples II: Gallean's Return",
+    "rating": 4.48,
+    "metacritic": 84,
+    "released": "2006-07-06",
+    "genres": [
+      "Strategy"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "esrb_rating": "Everyone"
+  },
+  {
+    "nombre": "Half-Life 2",
+    "slug": "half-life-2",
+    "cover": "half-life-2.jpg",
+    "descripcion": "Descripción de Half-Life 2",
+    "descripcion_corta": "Descripción breve de Half-Life 2",
+    "rating": 4.48,
+    "metacritic": 96,
+    "released": "2004-11-16",
+    "genres": [
+      "Shooter",
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "Android",
+      "macOS",
+      "Linux",
+      "Xbox 360",
+      "Xbox"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "The Legend of Zelda: Breath of the Wild",
+    "slug": "the-legend-of-zelda-breath-of-the-wild",
+    "cover": "the-legend-of-zelda-breath-of-the-wild.jpg",
+    "descripcion": "Descripción de The Legend of Zelda: Breath of the Wild",
+    "descripcion_corta": "Descripción breve de The Legend of Zelda: Breath of the Wild",
+    "rating": 4.48,
+    "metacritic": 97,
+    "released": "2017-03-03",
+    "genres": [
+      "Adventure",
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "Nintendo Switch",
+      "Wii U"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "It Takes Two",
+    "slug": "it-takes-two-2",
+    "cover": "it-takes-two-2.jpg",
+    "descripcion": "Descripción de It Takes Two",
+    "descripcion_corta": "Descripción breve de It Takes Two",
+    "rating": 4.47,
+    "metacritic": 88,
+    "released": "2021-03-26",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Action"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Everyone 10+"
+  },
+  {
+    "nombre": "Shadow of Rome",
+    "slug": "shadow-of-rome",
+    "cover": "shadow-of-rome.jpg",
+    "descripcion": "Descripción de Shadow of Rome",
+    "descripcion_corta": "Descripción breve de Shadow of Rome",
+    "rating": 4.47,
+    "metacritic": 75,
+    "released": "2005-02-04",
+    "genres": [
+      "Action"
+    ],
+    "platforms": [
+      "PlayStation 2"
+    ],
+    "esrb_rating": "Mature"
+  },
+  {
+    "nombre": "Dark Souls: Remastered",
+    "slug": "dark-souls8482-remastered",
+    "cover": "dark-souls8482-remastered.jpg",
+    "descripcion": "Descripción de Dark Souls: Remastered",
+    "descripcion_corta": "Descripción breve de Dark Souls: Remastered",
+    "rating": 4.47,
+    "metacritic": 84,
+    "released": "2018-05-23",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Nintendo Switch"
+    ],
+    "esrb_rating": "Everyone"
+  }
+]

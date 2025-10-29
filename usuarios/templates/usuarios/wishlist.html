@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Wishlist - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <h1 class="font-gaming text-3xl mb-8">Mi Wishlist</h1>
+    {% if wishlist %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for item in wishlist %}
+                <div class="card-game p-4">
+                    <div class="aspect-[3/4] mb-2 overflow-hidden">
+                        <img src="{{ item.juego.cover.url }}" alt="{{ item.juego.nombre }}" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">{{ item.juego.nombre }}</h3>
+                    <a href="{% url 'juegos:detalle' item.juego.slug %}" class="btn-primary w-full text-center">
+                        Ver juego
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card-game p-8 text-center">
+            <i class="fas fa-heart text-4xl text-gray-600 mb-3"></i>
+            <p class="text-gray-400">Aún no tienes juegos en tu wishlist.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

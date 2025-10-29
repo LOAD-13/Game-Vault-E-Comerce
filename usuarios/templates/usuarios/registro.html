@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+
+{% block title %}Registro - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20 flex justify-center items-center min-h-[70vh]">
+    <div class="card-game w-full max-w-md p-8">
+        <h1 class="font-gaming text-3xl mb-6 text-center">Registro</h1>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div>
+                {{ form.username.label_tag }}
+                {{ form.username|add_class:'input-field mt-1' }}
+                {{ form.username.errors }}
+            </div>
+            <div>
+                {{ form.email.label_tag }}
+                {{ form.email|add_class:'input-field mt-1' }}
+                {{ form.email.errors }}
+            </div>
+            <div>
+                {{ form.first_name.label_tag }}
+                {{ form.first_name|add_class:'input-field mt-1' }}
+            </div>
+            <div>
+                {{ form.last_name.label_tag }}
+                {{ form.last_name|add_class:'input-field mt-1' }}
+            </div>
+            <div>
+                {{ form.password1.label_tag }}
+                {{ form.password1|add_class:'input-field mt-1' }}
+                {{ form.password1.errors }}
+            </div>
+            <div>
+                {{ form.password2.label_tag }}
+                {{ form.password2|add_class:'input-field mt-1' }}
+                {{ form.password2.errors }}
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 text-lg">Registrarse</button>
+        </form>
+        <p class="text-center text-gray-400 mt-6 text-sm">
+            ¿Ya tienes cuenta? <a href="{% url 'usuarios:login' %}" class="text-game-primary hover:underline">Inicia sesión</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

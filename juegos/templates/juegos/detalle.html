@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ juego.nombre }} - GameVault{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="mb-6 text-sm">
+        <ol class="flex items-center gap-2 text-gray-400">
+            <li><a href="{% url 'juegos:home' %}" class="hover:text-white"><i class="fas fa-home"></i></a></li>
+            <li><i class="fas fa-chevron-right text-xs"></i></li>
+            <li><a href="{% url 'juegos:catalogo' %}" class="hover:text-white">Catálogo</a></li>
+            <li><i class="fas fa-chevron-right text-xs"></i></li>
+            <li class="text-white">{{ juego.nombre }}</li>
+        </ol>
+    </nav>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+            
+            <!-- Hero Image -->
+            <div class="card-game overflow-hidden mb-6">
+                {% if juego.cover %}
+                    <img src="{{ juego.cover.url }}" alt="{{ juego.nombre }}" class="w-full h-[500px] object-cover">
+                {% else %}
+                    <div class="w-full h-[500px] bg-gray-800 flex items-center justify-center">
+                        <i class="fas fa-gamepad text-8xl text-gray-600"></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Title & Info -->
+            <div class="mb-6">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div class="flex-1">
+                        <h1 class="text-4xl font-gaming mb-2">{{ juego.nombre }}</h1>
+                        <p class="text-gray-400 mb-3">
+                            por <a href="#" class="text-game-primary hover:underline">{{ juego.desarrolladora.nombre }}</a>
+                        </p>
+                    </div>
+                    
+                    <!-- Wishlist Button -->
+                    {% if user.is_authenticated %}
+                        <button class="bg-game-card hover:bg-red-500 p-3 rounded-lg transition-all group">
+                            <i class="far fa-heart text-xl group-hover:fas"></i>
+                        </button>
+                    {% endif %}
+                </div>
+                
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    {% for genero in juego.generos.all %}
+                        <a href="{% url 'juegos:catalogo' %}?genero={{ genero.slug }}" class="bg-game-card hover:bg-game-primary px-3 py-1 rounded-full text-sm transition-colors">
+                            {{ genero.nombre }}
+                        </a>
+                    {% endfor %}
+                    
+                    <span class="bg-yellow-500/20 text-yellow-500 px-3 py-1 rounded-full text-sm font-semibold">
+                        {{ juego.get_clasificacion_display }}
+                    </span>
+                </div>
+                
+                <!-- Platforms -->
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-gray-400 text-sm">Disponible en:</span>
+                    {% for plataforma in juego.plataformas.all %}
+                        <span class="bg-game-card px-3 py-1 rounded" title="{{ plataforma.nombre }}">
+                            <i class="{{ plataforma.icono }} mr-1"></i>{{ plataforma.nombre }}
+                        </span>
+                    {% endfor %}
+                </div>
+                
+                <!-- Rating -->
+                {% if juego.rating_promedio %}
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex text-yellow-500 text-xl">
+                            {% with rating=juego.rating_promedio|floatformat:0 %}
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= rating|add:"0" %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endwith %}
+                        </div>
+                        <span class="text-gray-400 text-sm">{{ juego.rating_promedio|floatformat:1 }}/5 ({{ reviews.count }} reviews)</span>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Description -->
+            <div class="card-game p-6 mb-6">
+                <h2 class="text-2xl font-semibold mb-4">
+                    <i class="fas fa-info-circle text-game-primary mr-2"></i>Descripción
+                </h2>
+                <p class="text-gray-300 leading-relaxed whitespace-pre-line">{{ juego.descripcion }}</p>
+            </div>
+            
+            <!-- Screenshots Gallery -->
+            {% if juego.screenshots.all %}
+                <div class="card-game p-6 mb-6" x-data="{ 
+                    selectedImage: '{{ juego.screenshots.first.imagen.url }}',
+                    lightboxOpen: false 
+                }">
+                    <h2 class="text-2xl font-semibold mb-4">
+                        <i class="fas fa-images text-game-primary mr-2"></i>Capturas de Pantalla
+                    </h2>
+                    
+                    <!-- Main Image -->
+                    <div class="mb-4 cursor-pointer" @click="lightboxOpen = true">
+                        <img :src="selectedImage" alt="Screenshot" class="w-full h-96 object-cover rounded-lg">
+                    </div>
+                    
+                    <!-- Thumbnails -->
+                    <div class="grid grid-cols-4 gap-3">
+                        {% for screenshot in juego.screenshots.all %}
+                            <div class="cursor-pointer border-2 rounded-lg overflow-hidden transition-all"
+                                 :class="selectedImage === '{{ screenshot.imagen.url }}' ? 'border-game-primary' : 'border-transparent hover:border-gray-600'"
+                                 @click="selectedImage = '{{ screenshot.imagen.url }}'">
+                                <img src="{{ screenshot.imagen.url }}" alt="Thumbnail" class="w-full h-20 object-cover">
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Lightbox -->
+                    <template x-if="lightboxOpen">
+                        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+                             @click="lightboxOpen = false"
+                             @keydown.escape.window="lightboxOpen = false">
+                            <button class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300"
+                                    @click="lightboxOpen = false">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <img :src="selectedImage" alt="Full Size" class="max-w-full max-h-full object-contain">
+                        </div>
+                    </template>
+                </div>
+            {% endif %}
+            
+            <!-- System Requirements -->
+            {% if juego.requisitos.all %}
+                <div class="card-game p-6 mb-6">
+                    <h2 class="text-2xl font-semibold mb-4">
+                        <i class="fas fa-cogs text-game-primary mr-2"></i>Requisitos del Sistema
+                    </h2>
+                    
+                    {% regroup juego.requisitos.all by plataforma as requisitos_por_plataforma %}
+                    
+                    {% for plataforma_group in requisitos_por_plataforma %}
+                        <div class="mb-6 last:mb-0">
+                            <h3 class="font-semibold text-lg mb-3 flex items-center">
+                                <i class="{{ plataforma_group.grouper.icono }} mr-2"></i>
+                                {{ plataforma_group.grouper.nombre }}
+                            </h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                {% for requisito in plataforma_group.list %}
+                                    <div class="bg-game-dark p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-3 text-game-primary">
+                                            {{ requisito.get_tipo_display }}
+                                        </h4>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><strong>OS:</strong> {{ requisito.sistema_operativo }}</li>
+                                            <li><strong>CPU:</strong> {{ requisito.procesador }}</li>
+                                            <li><strong>RAM:</strong> {{ requisito.memoria }}</li>
+                                            <li><strong>GPU:</strong> {{ requisito.graficos }}</li>
+                                            <li><strong>Storage:</strong> {{ requisito.almacenamiento }}</li>
+                                            {% if requisito.notas_adicionales %}
+                                                <li class="text-gray-400 italic">{{ requisito.notas_adicionales }}</li>
+                                            {% endif %}
+                                        </ul>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <!-- Reviews -->
+<div class="card-game p-6 mb-6">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-semibold">
+            <i class="fas fa-comments text-game-primary mr-2"></i>Reseñas de Usuarios
+        </h2>
+        
+        {% if user.is_authenticated %}
+            {% if not usuario_compro %}
+                <a href="{% url 'reviews:agregar' juego.id %}" class="btn-primary px-4 py-2 text-sm">
+                    <i class="fas fa-plus-circle mr-2"></i>Agregar Review
+                </a>
+            {% else %}
+                <span class="text-xs text-gray-400">
+                    <i class="fas fa-info-circle mr-1"></i>Compra el juego para dejar una review
+                </span>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'usuarios:login' %}" class="text-game-primary hover:underline text-sm">
+                Inicia sesión para dejar una review
+            </a>
+        {% endif %}
+    </div>
+    
+    {% if reviews %}
+        <div class="space-y-4">
+            {% for review in reviews %}
+                <div class="bg-game-dark p-4 rounded-lg">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            {% if review.usuario.perfil.avatar %}
+                                <img src="{{ review.usuario.perfil.avatar.url }}" alt="{{ review.usuario.username }}" class="w-10 h-10 rounded-full">
+                            {% else %}
+                                <div class="w-10 h-10 rounded-full bg-game-primary flex items-center justify-center">
+                                    <span class="font-bold">{{ review.usuario.username|first|upper }}</span>
+                                </div>
+                            {% endif %}
+                            <div>
+                                <p class="font-semibold">{{ review.usuario.username }}</p>
+                                <div class="flex text-yellow-500 text-sm">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-400">{{ review.creado|date:"d M Y" }}</span>
+                    </div>
+                    
+                    <h4 class="font-semibold mb-2">{{ review.titulo }}</h4>
+                    <p class="text-gray-300 text-sm mb-3">{{ review.contenido }}</p>
+                    
+                    {% if review.compra_verificada %}
+                        <span class="inline-flex items-center gap-1 bg-green-500/20 text-green-500 text-xs px-2 py-1 rounded mb-3">
+                            <i class="fas fa-check-circle"></i>Compra Verificada
+                        </span>
+                    {% endif %}
+                    
+                    <!-- Votos -->
+                    {% if user.is_authenticated %}
+                        <div class="flex items-center gap-4 mt-3 pt-3 border-t border-gray-700">
+                            <form method="post" action="{% url 'reviews:votar' review.id 'positivo' %}" class="inline">
+                                {% csrf_token %}
+                                <button type="submit" class="text-sm text-gray-400 hover:text-green-500 transition-colors inline-flex items-center gap-1">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>Útil ({{ review.votos_positivos }})</span>
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'reviews:votar' review.id 'negativo' %}" class="inline">
+                                {% csrf_token %}
+                                <button type="submit" class="text-sm text-gray-400 hover:text-red-500 transition-colors inline-flex items-center gap-1">
+                                    <i class="fas fa-thumbs-down"></i>
+                                    <span>No útil ({{ review.votos_negativos }})</span>
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <div class="mt-3 pt-3 border-t border-gray-700">
+                            <span class="text-xs text-gray-500">
+                                <a href="{% url 'usuarios:login' %}" class="text-game-primary hover:underline">Inicia sesión</a> para votar esta review
+                            </span>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-12 text-gray-400">
+            <i class="fas fa-comments text-6xl mb-4 opacity-30"></i>
+            <p class="text-lg mb-2">Aún no hay reviews para este juego</p>
+            <p class="text-sm">¡Sé el primero en compartir tu opinión!</p>
+        </div>
+    {% endif %}
+</div>
+
+            
+        </div>
+        
+        <!-- Sidebar (Purchase Card) -->
+        <div class="lg:col-span-1">
+            <div class="card-game p-6 sticky top-24">
+                
+                <!-- Price -->
+                <div class="mb-6">
+                    {% if juego.tiene_descuento %}
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+                                -{{ juego.porcentaje_descuento }}%
+                            </span>
+                            <span class="text-gray-500 line-through text-lg">${{ juego.precio }}</span>
+                        </div>
+                        <div class="text-4xl font-bold text-green-500">
+                            ${{ juego.precio_final }}
+                        </div>
+                    {% else %}
+                        <div class="text-4xl font-bold">
+                            ${{ juego.precio }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Purchase Actions -->
+                {% if usuario_compro %}
+                    <div class="bg-green-500/20 border border-green-500 rounded-lg p-4 mb-4">
+                        <div class="flex items-center gap-2 text-green-500 mb-2">
+                            <i class="fas fa-check-circle text-xl"></i>
+                            <span class="font-semibold">Ya tienes este juego</span>
+                        </div>
+                        <a href="{% url 'usuarios:biblioteca' %}" class="text-sm text-green-400 hover:underline">
+                            Ver en mi biblioteca <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    {% if juego.disponible %}
+                        <form method="post" action="{% url 'carrito:agregar' juego.id %}" class="mb-4">
+                            {% csrf_token %}
+                            <button type="submit" class="w-full btn-primary text-lg py-4 mb-3">
+                                <i class="fas fa-shopping-cart mr-2"></i>Agregar al Carrito
+                            </button>
+                        </form>
+                        
+                        <p class="text-xs text-gray-400 text-center mb-4">
+                            <i class="fas fa-shield-alt mr-1"></i>Pago seguro con Stripe
+                        </p>
+                    {% else %}
+                        <div class="bg-gray-800 text-center py-4 rounded-lg mb-4">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 text-2xl mb-2"></i>
+                            <p class="text-gray-400">No disponible actualmente</p>
+                        </div>
+                    {% endif %}
+                {% endif %}
+                
+                <!-- Features -->
+                <div class="space-y-3 border-t border-gray-700 pt-6">
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-download text-game-primary w-5"></i>
+                        <span class="text-gray-300">Descarga instantánea</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-key text-game-primary w-5"></i>
+                        <span class="text-gray-300">Código de activación automático</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-clock text-game-primary w-5"></i>
+                        <span class="text-gray-300">Soporte 24/7</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-undo text-game-primary w-5"></i>
+                        <span class="text-gray-300">Garantía de reembolso</span>
+                    </div>
+                </div>
+                
+                <!-- Info -->
+                <div class="border-t border-gray-700 pt-6 mt-6 space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Fecha de lanzamiento:</span>
+                        <span>{{ juego.fecha_lanzamiento|date:"d M Y" }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Desarrolladora:</span>
+                        <span>{{ juego.desarrolladora.nombre }}</span>
+                    </div>
+                    {% if juego.generos.all %}
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Géneros:</span>
+                            <span>{{ juego.generos.all|join:", " }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Related Games -->
+    {% if juegos_relacionados %}
+        <section class="mt-16">
+            <h2 class="text-3xl font-gaming mb-6">
+                <i class="fas fa-gamepad text-game-primary mr-3"></i>Juegos Similares
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+                {% for juego_rel in juegos_relacionados %}
+                    {% with juego=juego_rel %}
+                        {% include 'partials/juego_card.html' %}
+                    {% endwith %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    
+</div>
+
+{% endblock %}

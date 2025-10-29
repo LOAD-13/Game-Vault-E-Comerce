@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+
+{% block title %}Iniciar Sesión - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20 flex justify-center items-center min-h-[70vh]">
+    <div class="card-game w-full max-w-md p-8">
+        <h1 class="font-gaming text-3xl mb-6 text-center">Iniciar Sesión</h1>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div>
+                {{ form.username.label_tag }}
+                {{ form.username|add_class:'input-field mt-1' }}
+                {{ form.username.errors }}
+            </div>
+            <div>
+                {{ form.password.label_tag }}
+                {{ form.password|add_class:'input-field mt-1' }}
+                {{ form.password.errors }}
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 text-lg">Ingresar</button>
+        </form>
+        <p class="text-center text-gray-400 mt-6 text-sm">
+            ¿No tienes cuenta? <a href="{% url 'usuarios:registro' %}" class="text-game-primary hover:underline">Regístrate aquí</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Carrito - GameVault{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <h1 class="font-gaming text-3xl mb-8">Mi Carrito</h1>
+    
+    {% if items %}
+        <div class="overflow-x-auto">
+            <table class="w-full table-auto bg-game-card rounded-lg overflow-hidden">
+                <thead>
+                    <tr class="bg-game-primary text-white text-left">
+                        <th class="px-4 py-3">Juego</th>
+                        <th class="px-4 py-3">Precio</th>
+                        <th class="px-4 py-3">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="border-b border-gray-700 hover:bg-game-primary/10 transition-colors">
+                        <td class="flex items-center gap-4 px-4 py-3">
+                            {% if item.juego.cover %}
+                                <img src="{{ item.juego.cover.url }}" alt="{{ item.juego.nombre }}" class="w-16 h-20 object-cover rounded">
+                            {% else %}
+                                <div class="w-16 h-20 bg-gray-700 flex items-center justify-center rounded">
+                                    <i class="fas fa-gamepad text-2xl text-gray-500"></i>
+                                </div>
+                            {% endif %}
+                            <a href="{% url 'juegos:detalle' item.juego.slug %}" class="font-semibold hover:text-game-primary transition-colors">
+                                {{ item.juego.nombre }}
+                            </a>
+                        </td>
+                        <td class="px-4 py-3 font-bold">${{ item.precio_unitario }}</td>
+                        <td class="px-4 py-3">
+                            <form method="post" action="{% url 'carrito:eliminar' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="text-red-500 hover:text-red-400 transition-colors flex items-center gap-2" title="Eliminar">
+                                    <i class="fas fa-trash"></i>Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-6 flex justify-between items-center">
+            <span class="text-lg font-semibold">Total: <span class="text-green-500">${{ carrito.total }}</span></span>
+            <a href="{% url 'pedidos:checkout' %}" class="btn-primary px-6 py-3 font-semibold">
+                Finalizar Compra
+            </a>
+        </div>
+
+        <div class="mt-4 text-right">
+            <form method="post" action="{% url 'carrito:limpiar' %}">
+                {% csrf_token %}
+                <button type="submit" class="text-sm text-red-400 hover:text-red-300">
+                    <i class="fas fa-trash-alt mr-1"></i>Limpiar carrito
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <div class="text-center py-20 text-gray-400">
+            <i class="fas fa-shopping-cart text-6xl mb-4"></i>
+            <h2 class="text-2xl font-semibold mb-2">Tu carrito está vacío</h2>
+            <p class="mb-6">Agrega juegos a tu carrito para comprarlos.</p>
+            <a href="{% url 'juegos:catalogo' %}" class="btn-primary">
+                Explorar Juegos
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

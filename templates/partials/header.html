@@ -1,0 +1,206 @@
+{% load static %}
+
+<header class="fixed top-0 left-0 right-0 z-40 bg-game-darker/95 backdrop-blur-sm border-b border-gray-800 shadow-lg" x-data="{ mobileMenuOpen: false, searchOpen: false }">
+    <nav class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-20">
+            
+            <!-- Logo -->
+            <a href="{% url 'juegos:home' %}" class="flex items-center gap-3 group">
+                <div class="bg-gradient-to-br from-game-primary to-game-accent p-2 rounded-lg group-hover:scale-110 transition-transform duration-300">
+                    <i class="fas fa-gamepad text-2xl text-white"></i>
+                </div>
+                <span class="font-gaming text-2xl bg-gradient-to-r from-game-primary to-game-accent bg-clip-text text-transparent">
+                    GameVault
+                </span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="{% url 'juegos:home' %}" class="text-gray-300 hover:text-white transition-colors duration-200 font-medium">
+                    <i class="fas fa-home mr-2"></i>Inicio
+                </a>
+                <a href="{% url 'juegos:catalogo' %}" class="text-gray-300 hover:text-white transition-colors duration-200 font-medium">
+                    <i class="fas fa-list mr-2"></i>Catálogo
+                </a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200 font-medium">
+                    <i class="fas fa-fire mr-2"></i>Destacados
+                </a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200 font-medium">
+                    <i class="fas fa-tag mr-2"></i>Ofertas
+                </a>
+            </div>
+            
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden lg:block flex-1 max-w-md mx-8">
+                <form action="{% url 'juegos:catalogo' %}" method="get" class="relative">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        placeholder="Buscar juegos..." 
+                        class="w-full bg-game-card border border-gray-700 rounded-lg pl-10 pr-4 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-game-primary focus:ring-2 focus:ring-game-primary/50 outline-none transition-all"
+                    >
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                </form>
+            </div>
+            
+            <!-- User Actions -->
+            <div class="flex items-center gap-4">
+                
+                <!-- Search Icon (Mobile) -->
+                <button @click="searchOpen = !searchOpen" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                
+                <!-- Cart -->
+                <a href="{% url 'carrito:ver' %}" class="relative group">
+                    <div class="bg-game-card hover:bg-game-primary p-3 rounded-lg transition-all duration-300">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                    </div>
+                    {% if user.is_authenticated and carrito_total_items > 0 %}
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-pulse">
+                            {{ carrito_total_items }}
+                        </span>
+                    {% endif %}
+                </a>
+                
+                {% if user.is_authenticated %}
+                    <!-- User Menu -->
+                    <div class="relative" x-data="{ userMenuOpen: false }">
+                        <button @click="userMenuOpen = !userMenuOpen" class="flex items-center gap-2 bg-game-card hover:bg-game-primary px-4 py-2 rounded-lg transition-all duration-300">
+                            {% if user.perfil.avatar %}
+                                <img src="{{ user.perfil.avatar.url }}" alt="{{ user.username }}" class="w-8 h-8 rounded-full object-cover">
+                            {% else %}
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-game-primary to-game-accent flex items-center justify-center">
+                                    <span class="text-sm font-bold">{{ user.username|first|upper }}</span>
+                                </div>
+                            {% endif %}
+                            <span class="hidden md:inline font-medium">{{ user.username }}</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div x-show="userMenuOpen" 
+                             @click.away="userMenuOpen = false"
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 scale-100"
+                             x-transition:leave-end="opacity-0 scale-95"
+                             class="absolute right-0 mt-2 w-56 bg-game-card border border-gray-700 rounded-lg shadow-2xl overflow-hidden"
+                             style="display: none;">
+                            
+                            <div class="p-3 border-b border-gray-700">
+                                <p class="text-sm font-semibold">{{ user.get_full_name|default:user.username }}</p>
+                                <p class="text-xs text-gray-400">{{ user.email }}</p>
+                            </div>
+                            
+                            <a href="{% url 'usuarios:perfil' %}" class="flex items-center gap-3 px-4 py-3 hover:bg-game-primary/20 transition-colors">
+                                <i class="fas fa-user-circle w-5"></i>
+                                <span>Mi Perfil</span>
+                            </a>
+                            
+                            <a href="{% url 'usuarios:biblioteca' %}" class="flex items-center gap-3 px-4 py-3 hover:bg-game-primary/20 transition-colors">
+                                <i class="fas fa-book w-5"></i>
+                                <span>Mi Biblioteca</span>
+                            </a>
+                            
+                            <a href="{% url 'usuarios:wishlist' %}" class="flex items-center gap-3 px-4 py-3 hover:bg-game-primary/20 transition-colors">
+                                <i class="fas fa-heart w-5"></i>
+                                <span>Mi Wishlist</span>
+                            </a>
+                            
+                            <a href="{% url 'pedidos:historial' %}" class="flex items-center gap-3 px-4 py-3 hover:bg-game-primary/20 transition-colors">
+                                <i class="fas fa-receipt w-5"></i>
+                                <span>Mis Pedidos</span>
+                            </a>
+                            
+                            {% if user.is_staff %}
+                                <a href="{% url 'admin:index' %}" class="flex items-center gap-3 px-4 py-3 hover:bg-game-primary/20 transition-colors border-t border-gray-700">
+                                    <i class="fas fa-shield-alt w-5"></i>
+                                    <span>Admin Panel</span>
+                                </a>
+                            {% endif %}
+                            
+                            <form method="post" action="{% url 'usuarios:logout' %}" class="border-t border-gray-700">
+                                {% csrf_token %}
+                                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-colors">
+                                    <i class="fas fa-sign-out-alt w-5"></i>
+                                    <span>Cerrar Sesión</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Login/Register Buttons -->
+                    <a href="{% url 'usuarios:login' %}" class="hidden md:block text-gray-300 hover:text-white font-medium transition-colors">
+                        Iniciar Sesión
+                    </a>
+                    <a href="{% url 'usuarios:registro' %}" class="btn-primary">
+                        Registrarse
+                    </a>
+                {% endif %}
+                
+                <!-- Mobile Menu Toggle -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fas text-2xl" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Search Bar -->
+        <div x-show="searchOpen" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="lg:hidden pb-4"
+             style="display: none;">
+            <form action="{% url 'juegos:catalogo' %}" method="get" class="relative">
+                <input 
+                    type="text" 
+                    name="q" 
+                    placeholder="Buscar juegos..." 
+                    class="w-full bg-game-card border border-gray-700 rounded-lg pl-10 pr-4 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-game-primary focus:ring-2 focus:ring-game-primary/50 outline-none"
+                >
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></i>
+            </form>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div x-show="mobileMenuOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 -translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-4"
+         class="lg:hidden border-t border-gray-800"
+         style="display: none;">
+        <div class="container mx-auto px-4 py-4 space-y-2">
+            <a href="{% url 'juegos:home' %}" class="block px-4 py-3 rounded-lg hover:bg-game-card transition-colors">
+                <i class="fas fa-home mr-3"></i>Inicio
+            </a>
+            <a href="{% url 'juegos:catalogo' %}" class="block px-4 py-3 rounded-lg hover:bg-game-card transition-colors">
+                <i class="fas fa-list mr-3"></i>Catálogo
+            </a>
+            <a href="#" class="block px-4 py-3 rounded-lg hover:bg-game-card transition-colors">
+                <i class="fas fa-fire mr-3"></i>Destacados
+            </a>
+            <a href="#" class="block px-4 py-3 rounded-lg hover:bg-game-card transition-colors">
+                <i class="fas fa-tag mr-3"></i>Ofertas
+            </a>
+            
+            {% if not user.is_authenticated %}
+                <div class="pt-4 border-t border-gray-800 space-y-2">
+                    <a href="{% url 'usuarios:login' %}" class="block px-4 py-3 text-center bg-game-card rounded-lg hover:bg-game-primary transition-colors">
+                        Iniciar Sesión
+                    </a>
+                    <a href="{% url 'usuarios:registro' %}" class="block px-4 py-3 text-center bg-game-primary rounded-lg hover:bg-indigo-600 transition-colors">
+                        Registrarse
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</header>

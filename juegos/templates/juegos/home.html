@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GameVault - Tu Tienda de Videojuegos Digitales{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative h-[600px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-game-primary/20 to-game-dark z-0"></div>
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920')] bg-cover bg-center opacity-10"></div>
+    
+    <div class="container mx-auto px-4 z-10 text-center">
+        <h1 class="font-gaming text-5xl md:text-7xl mb-6 bg-gradient-to-r from-game-primary via-game-accent to-game-primary bg-clip-text text-transparent animate-pulse">
+            GAMEVAULT
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Compra, Descarga y Juega al Instante
+        </p>
+        <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+            Miles de juegos digitales. Precios increíbles. Códigos de activación instantáneos.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'juegos:catalogo' %}" class="btn-primary text-lg px-8 py-3">
+                <i class="fas fa-th mr-2"></i>Explorar Catálogo
+            </a>
+            <a href="#destacados" class="bg-game-card hover:bg-game-primary text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300">
+                <i class="fas fa-star mr-2"></i>Ver Destacados
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Juegos Destacados -->
+{% if juegos_destacados %}
+<section id="destacados" class="container mx-auto px-4 py-16">
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-gaming">
+            <i class="fas fa-star text-yellow-500 mr-3"></i>Juegos Destacados
+        </h2>
+        <a href="{% url 'juegos:catalogo' %}" class="text-game-primary hover:text-game-accent transition-colors">
+            Ver todos <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for juego in juegos_destacados %}
+            {% include 'partials/juego_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Últimos Lanzamientos -->
+{% if ultimos_lanzamientos %}
+<section class="bg-game-darker py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-gaming">
+                <i class="fas fa-clock text-blue-500 mr-3"></i>Últimos Lanzamientos
+            </h2>
+            <a href="{% url 'juegos:catalogo' %}?orden=-fecha_lanzamiento" class="text-game-primary hover:text-game-accent transition-colors">
+                Ver todos <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for juego in ultimos_lanzamientos %}
+                {% include 'partials/juego_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Ofertas -->
+{% if juegos_descuento %}
+<section class="container mx-auto px-4 py-16">
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-gaming">
+            <i class="fas fa-tag text-red-500 mr-3"></i>Ofertas Especiales
+        </h2>
+        <a href="{% url 'juegos:catalogo' %}?descuento=true" class="text-game-primary hover:text-game-accent transition-colors">
+            Ver todas <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for juego in juegos_descuento %}
+            {% include 'partials/juego_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="bg-gradient-to-r from-game-primary to-game-accent py-16">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-gaming mb-4">¿Nuevo en GameVault?</h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+            Regístrate hoy y obtén acceso a miles de juegos digitales con los mejores precios del mercado.
+        </p>
+        <a href="{% url 'usuarios:registro' %}" class="bg-white text-game-primary hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition-all duration-300 inline-block">
+            <i class="fas fa-user-plus mr-2"></i>Crear Cuenta Gratis
+        </a>
+    </div>
+</section>
+
+{% endblock %}
